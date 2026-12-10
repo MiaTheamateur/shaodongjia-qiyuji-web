@@ -1,0 +1,14 @@
+/* The backdrop belongs to the page. Its three layers are driven by the actual
+   leaf progress, including an interrupted drag; no timer or midpoint switch. */
+html{background:#152d30}body{background:transparent!important;isolation:isolate}
+.page-atmosphere{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.page-atmosphere>div{position:absolute;inset:0;will-change:opacity}
+.book-area::before{display:none}
+.chapter h1{color:#e3d6aa}.chapter>span{color:#bba971}
+body[data-phase=chapter] .book-note>span{color:#c4c7aa}
+/* The original calligraphy is painted on the effect canvas, never re-typeset. */
+#encounter-mark{pointer-events:none;filter:none}
+#encounter-fx{position:fixed;inset:0;z-index:5;mix-blend-mode:screen;pointer-events:none}
+body[data-phase=encounter] #prologue::before{background:#04110cd6;opacity:var(--encounter-dim,1);transition:none}
+body:not([data-phase=cover]) #replay-encounter{display:none!important}
+body[data-phase=chapter] .book-note>span{color:#526753}

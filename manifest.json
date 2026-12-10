@@ -1,0 +1,19 @@
+{
+  "version": "1.2.1",
+  "build": "web",
+  "platform": "网页",
+  "entry": "index.html",
+  "files": {
+    "LICENSE.json": "d13914ff67b2b2309c414399da84e2ec174118f27f6ccd6f55240431a23e2c3a",
+    "book-ui.629888dd0e8f.css": "629888dd0e8f892c0149e777522df588097737d5f27f67a5da4fc79812eb7922",
+    "book-view.9656cc9a2e7c.css": "9656cc9a2e7c4d2c3ab5969883f7ebee6e22474255450f01b1a63db8a3bb007c",
+    "demo.8d0bf7cb707e.js": "8d0bf7cb707e7d6bef0aac99bcba2140a2d3383bb4667da99b7ac0411aa5b30d",
+    "dialogue-note.4b9d979f0d2c.css": "4b9d979f0d2c4d051e0addc18bb4a0f45ed338e96a4717598f864705fd33ba53",
+    "encounter.004ea92cf7df.css": "004ea92cf7df71e897f56e502922b971dcdf0737044e569047d3bf98087a5f3e",
+    "index.html": "1b72630a56b6650fd8e315a9e2d301dd21b4b78ba489d89364f1788c7fa07c11",
+    "kaifeng.f5f25f25aad4.css": "f5f25f25aad47f0a7183beec850b1768849536f01dd76906d4d6aa81a9d36b7f",
+    "mobile-boot.3863f279ba7e.js": "3863f279ba7e97994a792ab147e8854e6abb66bdbed58353e6bfe808cf7a3857",
+    "paper-finish.55f5865acff4.css": "55f5865acff481f4545d61a8202e1e2ca7c58b4c1f2854884c19cd19def6c1ce",
+    "theatre.43b12d8f4efd.css": "43b12d8f4efd1ca5267109e91e5da00b5bfdb3b310267237d83148aa2db88498"
+  }
+}

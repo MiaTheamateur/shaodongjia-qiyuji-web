@@ -1,0 +1,184 @@
+/* Quiet book furniture: ink, antique brass, readable paper and generous touch targets. */
+:root{--ui-ink:#344b42;--ui-brass:#967545;--ui-paper:#f7f2e7;--ui-ease:cubic-bezier(.23,1,.32,1)}
+main{position:fixed;inset:0;transform-origin:0 0;isolation:isolate;--view-w:100vw;--view-h:100vh}
+/* The reading margin grows with the opening leaf, keeping captions off the route. */
+#stage{bottom:0}
+header{top:max(20px,var(--ui-safe-top,0px));right:max(24px,var(--ui-safe-right,0px));padding:0}
+.header-actions{gap:8px}
+.header-actions .icon-button,body[data-phase] .header-actions #sound{display:inline-flex;align-items:center;justify-content:center;width:42px;min-width:42px;height:42px;min-height:42px;padding:0;border:1px solid #62726438;border-radius:50%;color:#40574a;background:#f7f2e7ad}
+body:not([data-phase=chapter]) .header-actions .icon-button{color:#43505c;border-color:#56616c38}
+.header-actions svg{width:21px;height:21px}
+body[data-phase] #sound[aria-pressed=true]{color:#40574a;background:#f7f2e7ad;border-color:#62726438}
+#sound .sound-slash,#sound[data-muted=true] .sound-waves{display:none}#sound[data-muted=true] .sound-slash{display:block}#sound[aria-busy=true]{opacity:.55}
+body:not([data-phase=chapter]) #toggle-nameplates{display:none}
+#toggle-nameplates .nameplate-slash{display:none}
+#toggle-nameplates[aria-pressed=false] .nameplate-slash{display:block;stroke-width:2}
+.header-actions #about{margin-left:3px}
+#zoom-reset{
+  position:absolute;z-index:8;isolation:isolate;left:max(14px,var(--ui-safe-left,0px));
+  top:calc(max(12px,var(--ui-safe-top,0px)) + 46px);min-width:72px;height:44px;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;
+  background:none;border:0;color:#40574a;font:700 13px/1 STKaiti,KaiTi,'Microsoft YaHei',serif;
+}
+#zoom-reset::before{
+  content:'';position:absolute;z-index:-1;inset:6px 0;
+  background:linear-gradient(225deg,#dfd0ad 0 6px,transparent 6px) #f7efde;
+  border:1px solid #ab9672;border-radius:4px 2px 4px 4px;
+  box-shadow:inset 0 1px #fff8eb,0 1px 2px #513e2533;
+}
+#zoom-reset:hover{background:none;color:#30483b}
+#zoom-reset:active::before{background-color:#ede1c7}
+#zoom-reset svg{width:14px;height:14px;flex:none}
+.chapter{top:30px;left:34px;display:flex;align-items:center;gap:14px}
+.chapter>span{writing-mode:vertical-rl;font:12px/1.3 STKaiti,KaiTi,serif;letter-spacing:4px;color:#8d6a3d;padding:6px 4px 2px;border-top:1px solid #a68855;border-bottom:1px solid #a68855}
+.chapter h1{font:36px/1.2 STKaiti,KaiTi,serif;font-weight:400;letter-spacing:9px;color:#315545;margin:0;text-shadow:0 1px #fbf6e777}
+.book-note{top:78px;right:27px}.book-note button{color:#455b4b;background:#f7f2e7b8;border:1px solid #6e816c33}
+.page-controls{right:auto;left:50%;bottom:max(16px,var(--ui-safe-bottom,0px));transform:translateX(-50%);gap:80px;align-items:center}
+body[data-phase] .page-controls .icon-button{width:44px;min-width:44px;height:44px;min-height:44px;border:1px solid #6c7b6b44;border-radius:50%;font:29px/1 Georgia,serif;background:#f7f2e7a8;color:#455a4d}
+.page-controls button:disabled{opacity:.25}
+.dialogue{bottom:max(78px,calc(var(--ui-safe-bottom,0px) + 64px))}
+.cover-guide{position:absolute;z-index:6;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(var(--view-w) - 36px);text-align:center;pointer-events:none;color:#4e5960}
+.cover-guide p{margin:0;font:17px/1.6 STKaiti,KaiTi,serif;letter-spacing:1px;display:flex;gap:9px;align-items:center;justify-content:center}
+.cover-guide svg{width:18px;height:18px;flex:none;stroke:#8d714b}
+.cover-guide p,#cover-guide-mobile{display:block}
+.cover-guide .guide-emphasis{font-weight:700;color:#735d3d;text-decoration:none}
+.cover-guide .guide-phrase{white-space:nowrap}
+.cover-guide small{display:flex;gap:6px;align-items:center;justify-content:center;margin-top:8px;font:12px/1.5 'Microsoft YaHei',sans-serif;letter-spacing:.3px;color:#59645e}
+.cover-guide small svg{width:15px;height:15px}
+#cover-guide-landscape{pointer-events:auto;display:flex;gap:6px;align-items:center;justify-content:center;margin:5px auto 0;font:12px/1.5 'Microsoft YaHei',sans-serif;color:#576551;min-height:28px;padding:0 4px;background:none;border:0;text-decoration:underline;text-decoration-color:#8a96775c;text-underline-offset:4px}
+.cover-guide[data-placement=side]{transform:none;text-align:left}
+.cover-guide[data-placement=side] p,.cover-guide[data-placement=side] small{justify-content:flex-start;text-align:left}
+#cover-trigger-label{visibility:hidden}
+.orientation-hint{position:absolute;z-index:10;bottom:78px;right:16px;display:flex;align-items:center;padding:4px 4px 4px 12px;border:1px solid #af9a704d;background:#faf6eb;box-shadow:0 4px 18px #2d3e2c12;border-radius:8px;max-width:calc(var(--view-w) - 32px)}
+.orientation-hint button{border:0;background:none;color:#4b5d4d;font-size:12px;min-height:36px;padding:5px 4px}
+.orientation-hint #orientation-hint-close{font-size:20px;width:36px;margin-left:4px}
+.about-overlay{position:absolute;inset:0;z-index:50;display:grid;place-items:center;background:#14221e66;padding:24px}
+.about-card{position:relative;width:min(430px,100%);max-height:calc(var(--view-h) - 48px);overflow:auto;background:#f8f4e9;border:1px solid #b9a57a77;border-radius:10px;padding:32px;color:#3c4b43;box-shadow:0 16px 60px #0c191c3b;animation:aboutEnter .18s var(--ui-ease) both}
+.about-card::before{content:'';position:absolute;top:0;left:32px;width:38px;height:3px;background:#b3935b}
+.about-card h2{font:27px/1.5 STKaiti,KaiTi,serif;font-weight:400;margin:5px 28px 0 0;letter-spacing:2px}
+.about-card .about-credit{color:#806943;font:14px/1.6 STKaiti,KaiTi,serif;margin:7px 0 24px}
+.about-card p{font:14px/1.9 'Microsoft YaHei','PingFang SC',sans-serif;margin:14px 0}
+.about-card strong{font-weight:500;color:#334f43}
+.about-card .about-note{font-size:12px;color:#697469;border-top:1px solid #a893692e;padding-top:14px;margin-bottom:0}
+.about-wish{display:block;margin-top:9px;font:15px/1.6 STKaiti,KaiTi,serif;color:#806943}
+#about-close{position:absolute;right:14px;top:14px;display:grid;place-items:center;width:38px;height:38px;min-height:38px;padding:0;border:0;background:none;color:#606c60;border-radius:50%}#about-close svg{width:19px;height:19px}
+@keyframes aboutEnter{from{transform:translateY(6px) scale(.98);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+button:focus-visible{outline:2px solid #9e7847;outline-offset:3px}
+@media(hover:hover) and (pointer:fine){body[data-phase] .header-actions button:hover,body[data-phase] .page-controls button:not(:disabled):hover,#about-close:hover{background:#fff9ec;border-color:#a28c5c88}}
+body[data-mobile=true] header{top:max(12px,var(--ui-safe-top,0px));right:max(12px,var(--ui-safe-right,0px));padding:0}
+body[data-mobile=true] .header-actions{gap:4px}
+body[data-mobile=true] .header-actions .icon-button,body[data-mobile=true] .header-actions #sound{width:40px;min-width:40px;height:40px;min-height:40px}
+body[data-mobile=true][data-view-layout=portrait] .chapter{top:max(62px,calc(var(--ui-safe-top,0px) + 52px));left:20px;gap:10px}
+body[data-mobile=true][data-view-layout=portrait] .chapter h1{font-size:29px;letter-spacing:6px}
+body[data-mobile=true] .page-controls{gap:72px;bottom:max(10px,var(--ui-safe-bottom,0px))}
+body[data-mobile=true] .dialogue{width:min(680px,calc(var(--view-w) * .90));max-width:calc(var(--view-w) * .90);bottom:72px}
+body[data-mobile=true][data-view-layout=landscape] .chapter{top:17px;left:max(20px,var(--ui-safe-left,0px));gap:9px}
+body[data-mobile=true][data-view-layout=landscape] .chapter h1{font-size:27px;letter-spacing:6px}
+body[data-mobile=true][data-view-layout=landscape] .chapter>span{font-size:10px;letter-spacing:2px}
+body[data-mobile=true][data-view-layout=landscape] .book-note{top:62px;right:15px}
+body[data-mobile=true][data-view-layout=landscape] .dialogue{width:min(560px,calc(var(--view-w) * .80));max-width:calc(var(--view-w) * .80);padding:7px 22px;bottom:65px}
+body[data-mobile=true][data-view-layout=landscape] .paper-dialogue-content{gap:2px}
+body[data-mobile=true][data-view-layout=landscape] .paper-dialogue-content #speaker{font-size:12px;line-height:1.3}
+body[data-mobile=true][data-view-layout=landscape] .paper-dialogue-content #line{font-size:16px;line-height:1.5;letter-spacing:.3px}
+body[data-mobile=true][data-view-layout=landscape] .paper-dialogue-content #dialogue-count{font-size:9px;margin-top:2px}
+body[data-mobile=true][data-view-layout=landscape] .cover-guide p{font-size:13px}
+body[data-mobile=true][data-view-layout=landscape] .about-card{width:540px;padding:20px 28px}
+body[data-mobile=true][data-view-layout=landscape] .about-card h2{font-size:23px;margin-top:0}
+body[data-mobile=true][data-view-layout=landscape] .about-card .about-credit{margin:3px 0 12px}
+body[data-mobile=true][data-view-layout=landscape] .about-card p{font-size:13px;line-height:1.7;margin:10px 0}
+body[data-mobile=true][data-view-layout=landscape] .about-card .about-note{font-size:11px;padding-top:10px}
+@media(max-width:360px){body[data-mobile=true] .header-actions{gap:2px}.cover-guide p{font-size:15px;letter-spacing:.4px}.about-card{padding:26px 23px}.about-card p{font-size:13px}.about-wish{font-size:13px}}
+@media(max-height:550px){body[data-mobile=false] .dialogue{bottom:68px}}
+@media(prefers-reduced-motion:reduce){.about-card{animation:none}body[data-phase] button{transition:none!important}}
+
+/* Phone reading hierarchy: the illustrated book leads, captions support it.
+   Use logical viewport attributes: a CSS-rotated phone is still portrait to @media. */
+body[data-mobile=true]{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body[data-mobile=true][data-view-layout=portrait] .dialogue{padding:8px 16px;bottom:max(64px,calc(var(--ui-safe-bottom,0px) + 54px))}
+body[data-mobile=true][data-view-layout=portrait] .paper-dialogue-content{gap:3px}
+body[data-mobile=true][data-view-layout=portrait] .paper-dialogue-content #speaker{font-size:12px;line-height:1.3;letter-spacing:1px}
+body[data-mobile=true][data-view-layout=portrait] .paper-dialogue-content #line{font-size:15px;line-height:1.5;letter-spacing:.3px}
+body[data-mobile=true][data-view-layout=portrait] .paper-dialogue-content #dialogue-count{font-size:9px;line-height:1.2;margin-top:1px}
+body[data-mobile=true][data-view-layout=portrait][data-phase=chapter] .dialogue{top:var(--portrait-caption-top,60%);bottom:auto}
+body[data-mobile=true][data-view-layout=portrait][data-phase=chapter] .page-controls{top:var(--portrait-nav-top,75%);bottom:auto}
+body[data-mobile=true][data-view-layout=landscape] .page-controls{left:max(8px,var(--ui-safe-left,0px));right:max(8px,var(--ui-safe-right,0px));bottom:max(8px,var(--ui-safe-bottom,0px));transform:none;justify-content:space-between;gap:0;pointer-events:none}
+body[data-mobile=true][data-view-layout=landscape] .page-controls button{pointer-events:auto}
+body[data-mobile=true][data-view-layout=landscape] .dialogue{width:min(560px,calc(var(--view-w) - 128px));max-width:calc(var(--view-w) - 128px);min-height:44px;padding:4px 10px;bottom:max(8px,var(--ui-safe-bottom,0px));display:flex;align-items:center;border:0;background:transparent;box-shadow:none}
+body[data-mobile=true][data-view-layout=landscape] .dialogue-paper{box-shadow:none;opacity:.92;clip-path:polygon(0 5%,30% 1%,72% 3%,100% 0,100% 94%,73% 99%,28% 96%,0 100%)}
+body[data-mobile=true][data-view-layout=landscape] .dialogue-paper::after{display:none}
+body[data-mobile=true][data-view-layout=landscape] .paper-dialogue-content{width:100%;display:grid;grid-template-columns:minmax(40px,max-content) minmax(0,1fr) 34px;grid-template-rows:auto;column-gap:8px;row-gap:0}
+body[data-mobile=true][data-view-layout=landscape] .paper-dialogue-content #speaker{grid-column:1;grid-row:1;font-size:11px;line-height:1.35;letter-spacing:.4px;text-indent:0;color:#8c744f;max-width:86px;white-space:normal}
+body[data-mobile=true][data-view-layout=landscape] .paper-dialogue-content #line{grid-column:2;grid-row:1;font-size:13px;line-height:1.35;letter-spacing:.2px}
+body[data-mobile=true][data-view-layout=landscape] .paper-dialogue-content #dialogue-count{grid-column:3;grid-row:1;font-size:9px;line-height:1.3;letter-spacing:.4px;margin:0;color:#9b875f}
+body[data-mobile=true][data-view-layout=landscape] .chapter{top:12px;left:max(14px,var(--ui-safe-left,0px));gap:7px}
+body[data-mobile=true][data-view-layout=landscape] .chapter h1{font-size:22px;letter-spacing:4px}
+body[data-mobile=true][data-view-layout=landscape] .chapter>span{font-size:9px;letter-spacing:1px;padding:4px 3px}
+
+/* Match the reading strip on wide desktop pages as well as on phones. */
+body[data-mobile=false] .dialogue{width:min(560px,86vw);padding:7px 16px;min-height:44px;display:grid;align-items:center}
+body[data-mobile=false] .paper-dialogue-content{width:100%;grid-template-columns:minmax(52px,max-content) minmax(0,1fr) 42px;grid-template-rows:auto;gap:10px}
+body[data-mobile=false] .paper-dialogue-content #speaker{grid-column:1;grid-row:1;font-size:12px;letter-spacing:.65px;text-indent:0;max-width:88px;white-space:normal}
+body[data-mobile=false] .paper-dialogue-content #line{grid-column:2;grid-row:1;font-size:15px;line-height:1.5;letter-spacing:.35px}
+body[data-mobile=false] .paper-dialogue-content #dialogue-count{grid-column:3;grid-row:1;margin:0;font-size:10px;letter-spacing:.55px}
+.dialogue[hidden]{display:none!important}
+
+/* Fixed mobile UI sizes use the logical landscape, never the physical @media orientation. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body[data-mobile=true] .header-actions .icon-button,body[data-mobile=true] .header-actions #sound{width:44px;min-width:44px;height:44px;min-height:44px;padding:0;font-size:22px}
+body[data-mobile=true] .header-actions svg{width:20px;height:20px}
+body[data-mobile=true] .page-controls .icon-button{width:44px;min-width:44px;height:44px;min-height:44px;padding:0;font-size:27px}
+body .cover-guide p,body .cover-guide small{display:block;font:400 13px/1.8 STKaiti,KaiTi,serif;letter-spacing:.6px;color:#526259}
+body .cover-guide small{margin-top:6px;color:#637168}
+body .cover-guide[data-input=mouse][data-placement=side] p,body .cover-guide[data-input=mouse][data-placement=side] small{font-size:14px}
+.cover-guide[data-placement=strip]{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px}
+body .cover-guide[data-placement=strip] small{margin-top:0}
+.cover-guide[data-placement=strip] p,.cover-guide[data-placement=strip] small{white-space:nowrap}
+body[data-mobile=true] #fullscreen,body[data-mobile=true] #cover-guide-landscape,body[data-mobile=true] #orientation-hint{display:none!important}
+#page-corner,#previous-corner{display:none!important}
+#cover-trigger{touch-action:none}
+body[data-book-loading=true] header,body[data-book-loading=true] .page-controls,body[data-book-loading=true] .chapter,body[data-mobile=true][data-phase=encounter] header,body[data-mobile=true][data-phase=encounter] .page-controls{visibility:hidden;pointer-events:none}
+body[data-mobile=true][data-book-loading=true] main{visibility:hidden}
+.mobile-loading{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:#0c211d;color:#d4bd84;padding:28px;text-align:center;font-family:STKaiti,KaiTi,serif;touch-action:manipulation}
+.mobile-loading-content{width:100%;max-width:340px;display:flex;flex-direction:column;align-items:center}
+.mobile-loading p{margin:0;line-height:1.6;font-weight:400}
+#mobile-loading-title{font-size:18px;letter-spacing:2px}
+#mobile-rotate-copy{margin-top:14px;font-size:15px;letter-spacing:1px;color:#e8ddbf}
+.rotate-cue{position:relative;width:96px;height:96px;margin-bottom:24px}
+.rotate-device{position:absolute;left:31px;top:16px;width:34px;height:59px;border:2px solid #d7bd7c;border-radius:5px;transform-origin:center;animation:phoneTurn 2.8s cubic-bezier(.4,0,.2,1) infinite}
+.rotate-device::after{content:'';position:absolute;bottom:5px;left:13px;width:4px;height:4px;border-radius:50%;background:#d7bd7c}
+.rotate-arc{position:absolute;inset:8px;width:80px;height:80px;stroke:#c9ad70;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;animation:phoneArc 2.8s ease-in-out infinite}
+.mobile-loading-breath{height:1px;width:36px;margin-top:22px;background:#aa905c;animation:loadingBreath 1.8s ease-in-out infinite}
+#mobile-begin{margin-top:24px;min-height:44px;min-width:128px;padding:8px 20px;border:1px solid #bda16d70;border-radius:4px;background:#ffffff06;color:#e4d1a6;font:15px/1.5 STKaiti,KaiTi,serif;letter-spacing:2px}
+.mobile-loading[data-portrait=false] .rotate-device{animation:none;transform:rotate(-90deg)}
+.mobile-loading[data-portrait=false] .rotate-arc{display:none}
+@keyframes phoneTurn{0%,8%{transform:rotate(0);opacity:0}18%,28%{transform:rotate(0);opacity:1}62%,82%{transform:rotate(-90deg);opacity:1}94%,100%{transform:rotate(-90deg);opacity:0}}
+@keyframes phoneArc{0%,18%,94%,100%{opacity:0}32%,76%{opacity:.8}}
+@keyframes loadingBreath{0%,100%{transform:scaleX(.6);opacity:.35}50%{transform:scaleX(1);opacity:.8}}
+@media(prefers-reduced-motion:reduce){.rotate-device{animation:none;transform:rotate(-90deg)}.rotate-arc,.mobile-loading-breath{animation:none}}
+
+/* Keep the visible furniture small and uniform without shrinking finger targets. */
+body[data-mobile=true] main,body[data-mobile=true] .mobile-loading{touch-action:none}
+body[data-mobile=true][data-about-open=true] main,body[data-mobile=true] .about-card{touch-action:pan-y}
+body[data-mobile=true] .header-actions .icon-button,body[data-mobile=true] .header-actions #sound,body[data-mobile=true] .page-controls .icon-button{position:relative;isolation:isolate;flex:0 0 44px;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;background:transparent!important;border:0!important;box-shadow:none;border-radius:0;display:inline-flex;align-items:center;justify-content:center;color:#40574a}
+body[data-mobile=true] .header-actions #toggle-nameplates{position:absolute;right:0;top:100%}
+body[data-mobile=true] .header-actions .icon-button::before,body[data-mobile=true] .header-actions #sound::before,body[data-mobile=true] .page-controls .icon-button::before{content:'';position:absolute;z-index:-1;width:32px;height:32px;left:6px;top:6px;border:1px solid #62726438;box-sizing:border-box;border-radius:50%;background:#f7f2e7ad;pointer-events:none}
+body[data-mobile=true] .header-actions .icon-button svg,body[data-mobile=true] .header-actions #sound svg,body[data-mobile=true] .page-controls .icon-button svg{position:relative;width:18px;height:18px;flex:none}
+body[data-mobile=true] .page-controls .icon-button svg{width:17px;height:17px}
+body[data-mobile=true] .header-actions .icon-button:active,body[data-mobile=true] .page-controls .icon-button:active{transform:none}
+body[data-mobile=true] .header-actions .icon-button:active::before,body[data-mobile=true] .page-controls .icon-button:active::before{background:#eee4d1}
+
+/* Book turns sit at the middle of the two sides, separate from dialogue. */
+body[data-phase] .page-controls,body[data-mobile=true][data-view-layout=landscape] .page-controls{
+ top:0;bottom:0;left:0;right:0;transform:none;width:auto;gap:0;display:block;z-index:12;pointer-events:none;
+}
+body[data-phase] .page-controls #previous,body[data-phase] .page-controls #next{
+ position:absolute;top:calc(50% - 22px);bottom:auto;transform:none;margin:0;pointer-events:auto;
+}
+body[data-phase] .page-controls #previous{left:max(16px,var(--ui-safe-left,0px));right:auto}
+body[data-phase] .page-controls #next{right:max(16px,var(--ui-safe-right,0px));left:auto}
+body[data-mobile=true] .page-controls #previous{left:max(8px,var(--ui-safe-left,0px))}
+body[data-mobile=true] .page-controls #next{right:max(8px,var(--ui-safe-right,0px))}
+body[data-phase=cover] .page-controls #previous,body[data-phase=encounter] .page-controls #previous,.page-controls #previous[hidden]{display:none!important}
+
+body[data-teaser=true] .chapter h1{color:#315875}
+body[data-teaser=true] .chapter>span{color:#416587;border-color:#7594ad}

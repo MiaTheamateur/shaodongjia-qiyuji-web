@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="book-version" content="1.2.1"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light"><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'"><title>少东家奇遇记</title><link rel="stylesheet" href="./book-view.9656cc9a2e7c.css"><link rel="stylesheet" href="./encounter.004ea92cf7df.css"><script defer src="./mobile-boot.3863f279ba7e.js"></script><script defer src="./demo.8d0bf7cb707e.js"></script><link rel="stylesheet" href="./paper-finish.55f5865acff4.css"><link rel="stylesheet" href="./theatre.43b12d8f4efd.css"><link rel="stylesheet" href="./dialogue-note.4b9d979f0d2c.css"><link rel="stylesheet" href="./book-ui.629888dd0e8f.css"><link rel="stylesheet" href="./kaifeng.f5f25f25aad4.css"></head>
+<body data-phase="cover" data-book-loading="true">
+<section id="mobile-loading" class="mobile-loading" role="status" aria-live="polite" hidden>
+ <div class="mobile-loading-content">
+  <div class="rotate-cue" aria-hidden="true"><span class="rotate-device"></span><svg class="rotate-arc" viewBox="0 0 80 80" fill="none"><path d="M55 17A27 27 0 0 0 15 42M9 35l6 7 6-7"/></svg></div>
+  <p id="mobile-loading-title">周年之书正在展开</p>
+  <p id="mobile-rotate-copy">请旋转手机，横屏翻阅</p>
+  <span class="mobile-loading-breath" aria-hidden="true"></span>
+  <button id="mobile-begin" hidden>开始翻阅</button>
+ </div>
+</section><main>
+ <header><div class="header-actions"><button id="toggle-nameplates" class="icon-button" type="button" aria-label="角色名牌" aria-pressed="true" aria-controls="book-nameplates" title="隐藏角色名牌" hidden></button><button id="sound" class="icon-button" aria-pressed="true" aria-label="关闭声音" title="关闭声音"></button><button id="replay-encounter" class="icon-button" aria-label="重播奇遇" title="重播奇遇">↻</button><button id="return-cover" class="icon-button" aria-label="回到封面" title="回到封面">⌂</button><button id="reset" class="icon-button" aria-label="重新游览" title="重新游览">↺</button><button id="fullscreen" class="icon-button" aria-label="全屏" title="全屏">⛶</button><button id="about" class="icon-button" aria-label="制作说明" title="制作说明" aria-haspopup="dialog" aria-expanded="false" aria-controls="about-dialog"></button></div></header>
+ <button id="zoom-reset" type="button" hidden aria-label="恢复全景" title="恢复全景">全景</button>
+ <section class="book-area"><div class="chapter"><span>卷一</span><h1>清河</h1></div><div class="book-note"><button id="overview" hidden>看整本书 ↗</button></div><div id="stage" tabindex="0" aria-label="横屏清河立体书。拖动童年少东家走近故人，点击人物也能拜访。捏住右下书角翻页，左右方向键行走。双指放大或平移观察，点全景复位。"><p id="loading">周年之书正在展开</p><button id="previous-corner" hidden aria-hidden="true" tabindex="-1" aria-label="拖动左书角翻回封面" title="翻回封面">↷</button><button id="page-corner" hidden aria-hidden="true" tabindex="-1" aria-label="按住书角左右拖动翻页" title="拖动书角翻页"><span class="corner-glyph">↶</span><span id="corner-label" class="sr-only">捏住书角翻页</span></button></div></section>
+ <section id="dialogue" class="dialogue" hidden aria-live="polite" aria-atomic="true"><span id="speaker"></span><p id="line"></p><small id="dialogue-count"></small></section>
+ <section id="prologue" aria-label="少东家奇遇记，奇遇开书"><canvas id="encounter-fx" aria-hidden="true"></canvas><button id="cover-trigger" aria-label="轻触封面，翻开书本"><span id="cover-trigger-label">书页正在苏醒…</span></button><div id="encounter-mark" hidden aria-label="奇遇"></div><div id="chapter-invitation" hidden><span>第一章</span><h2>清河</h2><button id="enter-chapter">循燕入清河</button></div></section>
+ <section id="cover-guide" class="cover-guide" aria-label="阅读提示" hidden>
+  <p>拖动书页<strong class="guide-emphasis">侧边</strong>，<span class="guide-phrase">循燕翻开</span></p>
+  <small id="cover-guide-desktop" hidden>Ctrl＋滚轮放大细节</small>
+  <small id="cover-guide-mobile" hidden>双指拉开可<strong class="guide-emphasis">放大</strong></small>
+  <small>点击角色可以<strong class="guide-emphasis">聆听</strong>语音</small>
+  <button id="cover-guide-landscape" hidden><span id="cover-guide-rotate"></span>横屏阅读，江湖更舒展</button>
+ </section>
+ <div id="orientation-hint" class="orientation-hint" hidden><button id="orientation-hint-action">切换横屏，操作更方便哦~</button><button id="orientation-hint-close" aria-label="关闭横屏提示">×</button></div>
+ <section id="about-dialog" class="about-overlay" role="dialog" aria-modal="true" aria-labelledby="about-title" aria-describedby="about-copy" hidden>
+  <div class="about-card"><button id="about-close" aria-label="关闭制作说明"></button><h2 id="about-title">少东家奇遇记</h2><p class="about-credit">薄荷小鹿 制作</p>
+   <div id="about-copy"><p>本作品包含<strong>由 AI 辅助生成的视觉元素与表现</strong>。</p><p>游戏角色形象、台词配音及背景音乐均来自《燕云十六声》，<strong>相关版权归《燕云十六声》及相应权利人所有</strong>。</p><p class="about-note">这是献给《燕云十六声》的周年庆贺礼，仅供游戏同好交流与分享。<span class="about-wish">祝《燕云十六声》二周年快乐呀！</span></p></div>
+  </div>
+ </section>
+ <nav class="page-controls" aria-label="书本翻页"><button id="previous" class="icon-button" aria-label="翻回清河" title="翻回清河">‹</button><button id="next" class="icon-button" aria-label="翻至留笺" title="翻至留笺">›</button></nav>
+ <div hidden><nav id="places"></nav><button id="repeat"></button><button id="half"></button><input id="turn" type="range" min="0" value="0"><span id="visited"></span><span id="flip-state"></span><span id="voice-note"></span></div>
+</main></body></html>
