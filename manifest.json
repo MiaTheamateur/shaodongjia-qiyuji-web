@@ -1,5 +1,5 @@
 {
-  "version": "1.2.2",
+  "version": "1.2.3",
   "build": "web",
   "platform": "网页",
   "entry": "index.html",
@@ -7,10 +7,10 @@
     "LICENSE.json": "d13914ff67b2b2309c414399da84e2ec174118f27f6ccd6f55240431a23e2c3a",
     "book-ui.629888dd0e8f.css": "629888dd0e8f892c0149e777522df588097737d5f27f67a5da4fc79812eb7922",
     "book-view.9656cc9a2e7c.css": "9656cc9a2e7c4d2c3ab5969883f7ebee6e22474255450f01b1a63db8a3bb007c",
-    "demo.b6f42a53e6fe.js": "b6f42a53e6fe39a9db6bd75b81adf6266e7afb62072f21fffd1e2eb6a12c4fd4",
+    "demo.a0d42ebffe47.js": "a0d42ebffe47bdcc8f1931d8aa1d9c2fac9076584cd08820fb246918b7fb0457",
     "dialogue-note.4b9d979f0d2c.css": "4b9d979f0d2c4d051e0addc18bb4a0f45ed338e96a4717598f864705fd33ba53",
     "encounter.004ea92cf7df.css": "004ea92cf7df71e897f56e502922b971dcdf0737044e569047d3bf98087a5f3e",
-    "index.html": "b08aeb929584cf648703867f749a58fbb38c1344a1b15e2a8c2a2eaf20c61385",
+    "index.html": "79b0beec9d6aeb639a267e4d8f72890bf51be0b1b50ce3af6fd7710da52cabcc",
     "kaifeng.f5f25f25aad4.css": "f5f25f25aad47f0a7183beec850b1768849536f01dd76906d4d6aa81a9d36b7f",
     "media/03d68646bb30d3354818.wav": "03d68646bb30d3354818f47bc4744148cda5d74387b43eac85b0b9533cb84022",
     "media/0403af1b1214f8cf718f.webp": "0403af1b1214f8cf718f42b3778ecfa1275575b583aac168ff30d5d6279d2d13",
@@ -128,7 +128,7 @@
     "media/fd4b7bbc3bbf212f1d18.webp": "fd4b7bbc3bbf212f1d18872902e3433c583f208ed1198f79fd0ad35782362178",
     "media/ff6bfa8a1273424596b2.webp": "ff6bfa8a1273424596b2bc0a4945b5db9ed41072ca7cb4937f55bee480bd7d62",
     "media/ff8bf71f0fbe439e6db4.webp": "ff8bf71f0fbe439e6db4fabb818f71b1b9335482e3e3afc6bd5b12fa36f597ca",
-    "mobile-boot.a1dcf52b0a8b.js": "a1dcf52b0a8b941658dd09907b16d94b81cdf5f38277d1142a666fd5e050a690",
+    "mobile-boot.b025e06ddb3f.js": "b025e06ddb3ffcafb79d8dc4c2b64ea93d02282addb72313d0cce069d3fb956f",
     "paper-finish.55f5865acff4.css": "55f5865acff481f4545d61a8202e1e2ca7c58b4c1f2854884c19cd19def6c1ce",
     "theatre.43b12d8f4efd.css": "43b12d8f4efd1ca5267109e91e5da00b5bfdb3b310267237d83148aa2db88498"
   }
