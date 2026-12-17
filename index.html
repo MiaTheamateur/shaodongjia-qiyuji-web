@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="book-print-set" content="./paper-v1/"><meta name="book-version" content="1.2.5"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light"><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'sha256-sCXgbds//K+3nY3EwrZOqT0CKCrdtyMT0MzgadP7lW8='; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'"><title>少东家奇遇记</title><style>:root{font-family:"Microsoft YaHei",sans-serif;color:#405341;background:#f2eddb;font-synthesis:none;color-scheme:light;-webkit-tap-highlight-color:transparent}
+<html lang="zh-CN" data-book-platform="web"><head><meta charset="utf-8"><meta name="book-print-set" content="./paper-v1/"><meta name="book-version" content="1.3.2"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light"><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'sha256-sCXgbds//K+3nY3EwrZOqT0CKCrdtyMT0MzgadP7lW8='; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'"><title>少东家奇遇记</title><style>:root{font-family:"Microsoft YaHei",sans-serif;color:#405341;background:#f2eddb;font-synthesis:none;color-scheme:light;-webkit-tap-highlight-color:transparent}
 /* The large cover hit surface must never become a browser-painted blue rectangle. */
 main,main *,.mobile-loading,.mobile-loading *{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 input,textarea,[contenteditable=true]{-webkit-user-select:text;user-select:text}
@@ -30,7 +30,7 @@ button:not(#page-corner):not(#previous-corner):not(#cover-trigger){transition:tr
 body[data-phase=encounter] .page-controls,body[data-phase=encounter] #page-corner{display:none!important}#page-corner{z-index:6}body[data-phase=cover] .page-controls,body[data-phase=opening] .page-controls{display:flex}
 
 #stage.page-edge,#cover-trigger.page-edge{cursor:ew-resize}
-</style><script id="book-app-script" defer src="./demo.8e9cc7ad194a.js"></script><style>:root{--paper:#f1ead9;--gold:#caa767;--jade:#17342c}
+</style><script id="book-app-script" defer src="./demo.ef6eb60b2c80.js"></script><style>:root{--paper:#f1ead9;--gold:#caa767;--jade:#17342c}
 body{background:radial-gradient(ellipse at 50% 47%,#355246 0,#263f35 44%,#152e27 79%,#112821 100%)}
 .chapter{top:26px;left:34px}.chapter>span{font-size:10px;letter-spacing:6px;color:#c6aa75}.chapter h1{font-size:33px;letter-spacing:9px;color:#ecdfbb}.book-note{font-size:11px;letter-spacing:1px;color:#c0c4aa}
 header{padding:22px 28px}.header-actions{gap:9px}button{border-radius:2px;border-color:#b59e6d45;background:#243e3199;color:#e5d7b3;min-height:35px;font-size:11px;letter-spacing:.5px}button:hover{background:#49604b;color:#fff0c8}
@@ -432,7 +432,7 @@ body[data-book-loading=true] .kaifeng-controls{display:none}
   filter:drop-shadow(.6px 1.3px 1px #4c382b44);
 }
 .kaifeng-nameplate::before,.kaifeng-nameplate::after{
-  content:"";position:absolute;left:0;right:0;top:50%;height:var(--tag-face-height,26px);
+  content:"";position:absolute;left:var(--tag-inset,0);right:var(--tag-inset,0);top:50%;height:var(--tag-face-height,26px);
   clip-path:var(--shape);pointer-events:none;
 }
 .kaifeng-nameplate::before{
@@ -486,6 +486,310 @@ body[data-book-loading=true] .kaifeng-controls{display:none}
 .kaifeng-nameplate[data-speaking=true] .kaifeng-tag-action[data-action=voice] .kaifeng-tag-art{
   background:#a3683a26;
 }
+</style><style>/* 河西 · 纸签。只给真正的纸件留热区，纸签之间仍能拖动画面。 */
+#stage #hx-view{position:absolute;inset:0;z-index:1;touch-action:none}
+#stage #hx-view[hidden],#hx-controls[hidden],#hx-controls [hidden]{display:none!important}
+#stage.hx-unfolded canvas:not(#hx-view):not(#hx-guide){position:absolute;inset:0;z-index:4;pointer-events:none}
+#stage #hx-guide{position:absolute;z-index:4;pointer-events:none}
+#stage #hx-guide[hidden]{display:none!important}
+body[data-hexi=true] .chapter h1,body[data-hexi=true] .chapter>span{text-shadow:0 1px 2px #fff9ec,0 0 4px #fff9ec}
+body[data-hexi=true] .chapter>span{color:#77532d}
+body[data-hexi=true] #previous{left:max(7px,var(--ui-safe-left))!important}
+body[data-hexi=true] #next{left:auto!important;right:max(7px,var(--ui-safe-right))!important}
+body[data-hexi=true] .page-controls .icon-button{--nav-ink-offset:0px!important}
+#hx-controls{font:600 15px/1.2 STKaiti,KaiTi,"Noto Serif SC",serif;color:#334b40;--fold-ink:#9b4529;--paper-ease:cubic-bezier(.23,1,.32,1)}
+#hx-controls button{display:inline-flex;align-items:center;justify-content:center;position:relative;color:inherit;cursor:pointer;touch-action:manipulation;appearance:none;background:none;border:0;padding:0;margin:0;white-space:nowrap;letter-spacing:.07em;font:inherit;min-height:44px}
+#hx-controls button:focus-visible{outline:2px solid #375e5a;outline-offset:2px}
+#hx-controls button:disabled{cursor:default}
+#hx-views,#hx-dock{position:absolute;z-index:9;pointer-events:none}
+#hx-views{inset:0}
+#hx-views button,#hx-dock button{pointer-events:auto}
+#hx-dock{bottom:max(6px,var(--ui-safe-bottom));left:var(--ui-safe-left);right:var(--ui-safe-right);display:flex;align-items:center;justify-content:center;gap:13px}
+#hx-controls #hx-wide{position:absolute;top:calc(max(12px,var(--ui-safe-top)) + 46px);left:max(14px,var(--ui-safe-left));font-size:14px}
+html[data-book-platform=xhs] body[data-view-rotation="90"] #hx-controls #hx-wide{left:calc(var(--book-menu-bottom,46px) + 10px)}
+#hx-controls .hx-slip>span{
+ position:relative;isolation:isolate;display:flex;gap:6px;align-items:center;justify-content:center;padding:0 14px 0 11px;height:33px;
+ border:1px solid #a58b60;border-radius:2px 1px 2px 1px;background:#fbf1d9;
+ box-shadow:inset 1px 1px 0 #fff9ec,0 1px 0 #c3a87d,1px 2px 3px #603b2236;
+ transition:transform 160ms var(--paper-ease)
+}
+#hx-controls .hx-slip>span::before{content:'';position:absolute;inset:0;z-index:-1;opacity:.32;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='36'%3E%3Cfilter id='p'%3E%3CfeTurbulence baseFrequency='.47 .88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.3' filter='url(%23p)'/%3E%3C/svg%3E")}
+#hx-controls .hx-slip>span::after{content:'';position:absolute;top:0;right:0;border-style:solid;border-color:#dfcba4 #dfcba4 transparent transparent;border-width:4px}
+#hx-controls #hx-wide>span{padding:0 11px;min-width:72px;height:32px}
+#hx-controls .hx-slip svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linejoin:round;stroke-linecap:round}
+#hx-controls #hx-auto svg{color:var(--fold-ink);fill:currentColor;stroke-width:1.2}
+#hx-controls #hx-auto[aria-pressed=true] svg{stroke-width:3}
+#hx-story-footer{position:absolute;display:flex;align-items:center;width:max-content;transform:translateY(-50%);pointer-events:none}
+#hx-story-title{display:block;flex:none}
+#hx-controls #hx-story-footer #hx-item-reset{flex:none;transform:none}
+/* 画心纸签以外的透明留边交还画布，窄屏按最近的纸偶或重置签命中。 */
+#hx-controls #hx-wind-reset{position:absolute;translate:-50% -50%;pointer-events:none}
+#hx-controls #hx-wind-reset>span{pointer-events:auto;flex:none;min-width:84px;scale:var(--slip-size,1)}
+#hx-controls.compact #hx-wind-reset>span{min-width:74px}
+#hx-controls :is(#hx-item-reset,#hx-wind-reset){color:#823c23}
+#hx-controls :is(#hx-item-reset,#hx-wind-reset)>span{
+ width:100%;height:36px;background-color:#fff1ce;border-color:#a26732;
+ box-shadow:inset 0 0 0 2px #fff6dd,inset 0 0 0 3px #ce9e6369,0 2px 0 #996032,0 3px 4px #44260d42
+}
+#hx-controls :is(#hx-item-reset,#hx-wind-reset) svg{color:var(--fold-ink);stroke-width:2}
+#hx-controls #hx-index{
+ position:absolute;--w:180px;--h:80px;width:var(--w);height:var(--h);
+ left:clamp(calc(var(--ui-safe-left) + 8px),calc(var(--tab-x) - var(--w)/2),calc(100% - var(--ui-safe-right) - var(--w) - 8px));
+ top:max(calc(var(--ui-safe-top) + 2px),calc(var(--tab-y) - var(--h) + 5px));
+ color:#283f42;letter-spacing:.14em;font-size:20px;
+ filter:drop-shadow(0 1px 1px #532e1c59);
+ transition:filter 160ms var(--paper-ease),transform 180ms var(--paper-ease)
+}
+#hx-index canvas,#hx-index span{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#hx-index span{top:50%;height:40%;display:grid;place-items:center;padding-left:.14em;isolation:isolate}
+#hx-controls #hx-index:focus-visible{outline-color:#9f3c22}
+#hx-controls.compact{font-size:14px}
+#hx-controls.compact #hx-index{--w:144px;--h:64px;font-size:16px}
+#hx-controls.compact :is(#hx-item-reset,#hx-wind-reset)>span{height:31px}
+#hx-controls.compact #hx-dock{gap:10px}
+#hx-controls.compact .hx-slip>span{padding:0 11px 0 9px;height:30px}
+#hx-shortcuts:focus-within{position:absolute;z-index:14;bottom:60px;left:5%;width:90%;height:auto;clip:auto;padding:6px;white-space:normal;background:#f9edcf;max-height:42%;overflow:auto}
+#hx-shortcuts:focus-within button{padding:5px 9px}
+@media(hover:hover) and (pointer:fine){
+ #hx-controls .hx-slip:not(:disabled):hover>span{transform:translateY(-2px);color:#894020}
+ #hx-controls #hx-index:hover{filter:drop-shadow(0 4px 2px #532e1c66) drop-shadow(0 0 6px #ffcf66aa);transform:translateY(-2px)}
+}
+#hx-controls .hx-slip:not(:disabled):active>span,#hx-controls #hx-index:active{transform:translateY(2px);transition-duration:70ms}
+#hx-controls #hx-index:active{filter:drop-shadow(0 1px 1px #47271c66) brightness(.95)}
+@media(prefers-reduced-motion:no-preference){
+ /* 原纸签本身不变。金光沿月边绕过，光带从字下穿过，只照亮纸面。 */
+ #hx-index:not([hidden]){--interval:4.2s;animation:reveal-moon-tab 390ms var(--paper-ease)}
+ #hx-index::before,#hx-index::after,#hx-index span::before{content:'';position:absolute;pointer-events:none;opacity:0}
+ #hx-index::before{
+  inset:-24% -7% 0;background:radial-gradient(ellipse at 50% 56%,#ffe9a7 0%,#ffcd5d8c 40%,#ffcc5500 70%);
+  animation:moon-halo var(--interval) ease-in-out infinite
+ }
+ #hx-index::after{
+  top:54.69%;left:50%;width:26px;height:26px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath fill='%23ffffed' d='M13 2Q14 12 23 13Q14 14 13 24Q12 14 3 13Q12 12 13 2Z'/%3E%3C/svg%3E"),radial-gradient(closest-side,#fffbd6 10%,#ffce4fca 36%,#ffbc3200);
+  animation:moon-glint var(--interval) linear infinite
+ }
+ #hx-index span::before{
+  z-index:-1;inset:-6% 7% -6%;
+  clip-path:polygon(0 14%,7% 0,93% 0,100% 14%,100% 100%,0 100%);
+  background:linear-gradient(110deg,transparent 40%,#fff3a96b 45%,#fffef2ee 50%,#ffdc736b 55%,transparent 60%) 100% 0/300% 100%;
+  animation:moon-sheen var(--interval) ease-out infinite
+ }
+ @keyframes reveal-moon-tab{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes moon-halo{0%,65%,100%{opacity:0;transform:scale(.88)}24%{opacity:.9;transform:scale(1.08)}}
+ @keyframes moon-glint{
+  0%,5%{opacity:0;transform:translate(-50%,-50%) rotate(-65deg) translateY(calc(var(--h) * -.485)) scale(.35)}
+  12%,29%{opacity:1}
+  20%{transform:translate(-50%,-50%) rotate(0deg) translateY(calc(var(--h) * -.485)) scale(1)}
+  35%,100%{opacity:0;transform:translate(-50%,-50%) rotate(65deg) translateY(calc(var(--h) * -.485)) scale(.35)}
+ }
+ @keyframes moon-sheen{0%,10%{opacity:0;background-position:100% 0}18%,34%{opacity:.92}43%,100%{opacity:0;background-position:0 0}}
+}
+@media(prefers-reduced-motion:reduce){
+ #hx-controls .hx-slip>span,#hx-controls #hx-index{transform:none!important;transition:none!important}
+}
+</style><style>/* 只给可操作的道具叠金光，流线沿纸件各自的轮廓汇向一角。 */
+:is(#hx-letter-glint,.hx-prop-glint){
+ position:absolute;z-index:2;translate:-50% -50%;pointer-events:none;
+ filter:drop-shadow(0 0 2px #ffaf2f) drop-shadow(0 0 4px #ffb32c91)
+}
+:is(#hx-letter-glint,.hx-prop-glint)[hidden],body[data-letter-open] :is(#hx-letter-glint,.hx-prop-glint){display:none}
+:is(#hx-letter-glint,.hx-prop-glint) svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+:is(#hx-letter-glint,.hx-prop-glint) .hx-gilt{stroke:#ffe48a;stroke-width:1.35px;vector-effect:non-scaling-stroke;opacity:.74}
+:is(#hx-letter-glint,.hx-prop-glint) .hx-trace{stroke:#fff8ce;stroke-width:var(--hx-glint-weight,3.6);stroke-dasharray:21 101;stroke-dashoffset:21;opacity:0}
+:is(#hx-letter-glint,.hx-prop-glint) i{
+ position:absolute;left:93%;top:5%;translate:-50% -50%;width:clamp(12px,var(--star-width,42%),33px);aspect-ratio:1;
+ filter:drop-shadow(0 0 1px #8d4211) drop-shadow(0 0 3px #ffd154)
+}
+:is(#hx-letter-glint,.hx-prop-glint) i::before,:is(#hx-letter-glint,.hx-prop-glint) i::after{
+ content:"";position:absolute;inset:0;
+ background:radial-gradient(ellipse,#ffffec 14%,#ffef99 48%,#ffc134 70%);
+ clip-path:polygon(50% 0%,60% 33%,69% 42%,96% 50%,69% 58%,60% 67%,50% 100%,40% 67%,31% 58%,4% 50%,31% 42%,40% 33%)
+}
+:is(#hx-letter-glint,.hx-prop-glint) i::after{transform:translate(52%,49%) scale(.43)}
+:is(#hx-letter-glint,.hx-prop-glint).hot{filter:drop-shadow(0 0 2px #ffbd33) drop-shadow(0 0 6px #ffc638)}
+:is(#hx-letter-glint,.hx-prop-glint).hot .hx-gilt{stroke:#fff7ab;opacity:1;stroke-width:2px}
+.hx-prop-glint .hx-detail{stroke-opacity:.72}
+#hx-butterfly-glint .hx-gilt{stroke-width:.85px}
+#hx-butterfly-glint.hot .hx-gilt{stroke-width:1.3px}
+#hx-butterfly-glint i{width:clamp(7px,var(--star-width),26px)}
+@media(prefers-reduced-motion:no-preference){
+ :is(#hx-letter-glint,.hx-prop-glint) .hx-trace{animation:hx-trace 3.4s cubic-bezier(.35,0,.35,1) var(--hx-glint-phase,0ms) infinite}
+ :is(#hx-letter-glint,.hx-prop-glint):not(.hot) .hx-gilt{animation:hx-rim 3.4s ease-in-out var(--hx-glint-phase,0ms) infinite}
+ :is(#hx-letter-glint,.hx-prop-glint):not(.hot) i{animation:hx-corner 3.4s ease-in-out var(--hx-glint-phase,0ms) infinite}
+ @keyframes hx-trace{
+  0%{stroke-dashoffset:21;opacity:0}
+  6%,27%{opacity:1}
+  38%,100%{stroke-dashoffset:-100;opacity:0}
+ }
+ @keyframes hx-rim{0%,72%,100%{opacity:.42}30%,38%{opacity:1}}
+ @keyframes hx-corner{
+  0%,73%,100%{transform:scale(.65);opacity:.63}
+  24%{transform:scale(.82);opacity:1}
+  33%{transform:scale(1.2);opacity:1}
+  50%{transform:scale(.82);opacity:1}
+ }
+}
+
+/* 竖握时整书转过 90°，翻阅正文的手势沿物理屏幕横轴移动。由正文的纵向滚动区接管。 */
+body[data-mobile=true][data-letter-open=true] main,#hx-reader,#hx-letter-content{touch-action:pan-x pan-y}
+#hx-reader[hidden],#hx-letter-more[hidden]{display:none}
+#hx-reader{
+ position:absolute;inset:0;z-index:80;display:grid;place-items:center;
+ background:rgba(30,23,21,.58);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+ padding:var(--ui-safe-top) var(--ui-safe-right) var(--ui-safe-bottom) var(--ui-safe-left);
+ font-family:STKaiti,KaiTi,"Kaiti SC","Songti SC",SimSun,serif;
+ color:#402a1b;overscroll-behavior:contain
+}
+#hx-reader .hx-sheet{
+ position:relative;display:flex;flex-direction:column;isolation:isolate;min-height:0;
+ width:min(92%,calc(var(--view-h)*1.81),900px);max-height:min(96%,calc(var(--view-h)*.90));
+ padding:clamp(22px,4.7vmin,40px) clamp(28px,6.5vmin,50px);
+}
+#hx-letter-stock{
+ position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;
+ filter:drop-shadow(0 2px 1px #59270494) drop-shadow(3px 10px 12px #411c0d61)
+}
+#hx-letter-title,#hx-letter-content{text-shadow:0 0 .65px #5930163b,0 .6px .4px #fff7e397}
+/* 信纸右侧夹一张回折的朱签，签面小于手指实际点按范围。 */
+#hx-letter-close{
+ position:absolute;top:clamp(14px,4vmin,34px);right:-4px;z-index:1;display:grid;place-items:center;
+ min-height:44px;padding:0;cursor:pointer;background:none;border:0;box-shadow:none;
+ color:#fff2cf;font:inherit;font-size:clamp(15px,2.2vmin,19px);letter-spacing:.14em
+}
+#hx-letter-close span{
+ display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:5.75em;height:2em;padding:0 .8em 0 1.12em;
+ position:relative;isolation:isolate;filter:drop-shadow(0 2px 1px #6d351965);
+ transition:transform .16s ease-out
+}
+#hx-letter-close span::before{
+ content:"";position:absolute;inset:0;z-index:-1;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,.46em 50%);
+ background:var(--grain,none),linear-gradient(95deg,#933217,#ae4926 70%,#a13b1c 92%,#cc6833 93%,#783018);
+ border-block:1px solid #712816;box-shadow:inset 0 2px #efb265,inset 0 -2px #dc9757
+}
+#hx-letter-close span::after{content:"";position:absolute;right:0;bottom:-5px;border:solid transparent;border-width:5px 6px 0 0;border-top-color:#632812}
+#hx-letter-close:is(:focus-visible,:hover) span{transform:translateX(3px);color:#fff9dc}
+#hx-letter-close:active span{transform:translate(-1px,1px)}
+#hx-letter-title{
+ display:flex;align-items:center;justify-content:center;flex:none;gap:.62em;
+ font-size:clamp(22px,4.6vmin,38px);font-weight:600;color:#472719;
+ margin:0 auto .53em;letter-spacing:.23em;line-height:1.35
+}
+/* 云气借自河西月轮，线条留在标题两侧。 */
+#hx-letter-title::before,#hx-letter-title::after{
+ content:"";width:2.1em;height:.66em;opacity:.82;
+ background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 82 24'%3E%3Cg fill='none' stroke='%23aa6e30' stroke-width='1.1'%3E%3Cpath d='M1 16Q15 16 24 12C30 9 35 9 39 10C51 -6 70 8 58 13C51 16 48 6 55 9 M37 13C30 11 22 19 8 19H64M31 22H47M43 13Q49 18 66 16'/%3E%3C/g%3E%3Cpath fill='%23ad4621' d='M69 12Q74 11 75 6Q76 11 81 12Q76 13 75 18Q74 13 69 12Z'/%3E%3C/svg%3E")
+}
+#hx-letter-title::after{transform:scaleX(-1);margin-left:-.23em}
+#hx-letter-content{
+ min-height:0;overflow:auto;overscroll-behavior:contain;line-break:strict;
+ font-size:clamp(16px,2.85vmin,22px);letter-spacing:.055em;line-height:1.76;scrollbar-color:#aa825a7a transparent;scrollbar-width:thin
+}
+#hx-letter-content:focus-visible{outline:1px dashed #ab784f;outline-offset:3px}
+#hx-letter-content p{white-space:pre-line;margin:0 0 .78em}
+#hx-letter-content p:nth-last-child(2){margin-bottom:.25em}
+#hx-letter-content p:last-child{text-align:right;margin:0 .6em 0 0;letter-spacing:.13em}
+#hx-reader[data-poem] .hx-sheet{width:min(92%,640px)}
+#hx-reader[data-poem] #hx-letter-content p{text-align:center;margin:.55em 0;letter-spacing:.07em}
+#hx-reader[data-poem] #hx-letter-content p:last-child::after{content:none;display:none}
+/* 署名旁一方朱印，作为印刷装饰，不插入原文。 */
+#hx-letter-content p:last-child::after{
+ content:"";display:inline-block;vertical-align:middle;width:1.34em;height:1.34em;margin:-.14em 0 0 .36em;transform:rotate(-5deg);
+ background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='%23aa3823' d='M1 1L34 0L36 33L32 35L2 35L0 31Z'/%3E%3Cg fill='none' stroke='%23ffedc5' stroke-width='1.85'%3E%3Cpath d='M4 4H32V32H4Z' stroke-width='1.2'/%3E%3Cpath d='M6 7H14V13H8V19H14V28H7M29 7H20V19M20 11H28M20 15H28M16 19H30M19 19V29L24 27M23 20Q25 26 30 29M26 24L30 21'/%3E%3C/g%3E%3C/svg%3E");
+ opacity:.93
+}
+#hx-letter-more{flex:none;text-align:center;font-size:14px;line-height:1.45;letter-spacing:.16em;color:#903723;margin-top:4px}
+@media(max-height:555px),(max-width:555px){
+ #hx-reader .hx-sheet{width:min(91%,900px);padding:18px 30px 21px;max-height:min(96%,calc(var(--view-h)*.92))}
+ #hx-letter-title{font-size:21px;margin-bottom:7px}
+ #hx-letter-close{top:9px}
+ #hx-letter-close span{height:1.78em}
+ #hx-letter-content{font-size:clamp(15px,calc(var(--view-h)*.041),17px);line-height:1.55;letter-spacing:.04em}
+ #hx-letter-content p{margin-bottom:.55em}
+}
+@media(max-width:340px) and (orientation:portrait){
+ body[data-view-rotation="0"] #hx-letter-close{right:0;min-width:44px;gap:0}
+ body[data-view-rotation="0"] #hx-letter-title{font-size:18px}
+}
+@media(max-width:470px) and (orientation:landscape),(max-height:470px) and (orientation:portrait){
+ #hx-letter-title::before,#hx-letter-title::after{display:none}
+ #hx-letter-close span{min-width:0;padding:0 .4em 0 .8em}
+}
+@media(prefers-reduced-motion:reduce){
+ #hx-letter-close span{transition:none}
+}
+/* 三折笺先露中幅，再沿两道折线展开。 */
+@media(prefers-reduced-motion:no-preference){
+ #hx-reader:not([hidden]) .hx-sheet{animation:hx-letter-unfold .54s ease-out both;transform-origin:68% 80%}
+ .hx-leaf{
+  position:absolute;top:0;bottom:0;left:0;width:33.34%;z-index:3;pointer-events:none;
+  border:1px solid #c4a06c;outline:1px solid #ba8c62;outline-offset:-7px;
+  background:var(--grain,none),linear-gradient(90deg,#efd5a2 0%,#faeac7 84%,#d3b481 100%);
+  transform-origin:right;--a:177deg;--b:83deg;--c:24deg;
+  animation:hx-letter-wing .54s ease-out both
+ }
+ .hx-leaf.hx-right{left:auto;right:0;transform-origin:left;--a:-177deg;--b:-83deg;--c:-24deg;background:var(--grain,none),linear-gradient(-90deg,#efd5a2 0%,#faeac7 84%,#d3b481 100%)}
+ @keyframes hx-letter-unfold{
+  0%{clip-path:inset(0 33.3%);transform:translate(16%,20%) rotate(6deg) scale(.34);opacity:.28}
+  23%{clip-path:inset(0 33.3%);transform:translate(2%,2%) rotate(1deg) scale(.94);opacity:1}
+  41%{clip-path:inset(-5% 32%)}
+  72%{clip-path:inset(-4% 2%)}
+  100%{clip-path:inset(-33%);transform:none;opacity:1}
+ }
+ @keyframes hx-letter-wing{
+  0%,22%{transform:perspective(1200px) rotateY(var(--a));opacity:1}
+  41%{transform:perspective(1200px) rotateY(var(--b));opacity:1}
+  68%{transform:perspective(1200px) rotateY(var(--c));opacity:.9}
+  86%,100%{transform:perspective(1200px) rotateY(0);opacity:0}
+ }
+}
+</style><style>/* 预告页留笺下方的署名，按书页投影排印。 */
+#teaser-signature[hidden],#follow-hint[hidden]{display:none!important}
+#teaser-signature{
+ /* 整书按钮的按压缩放不能覆盖定位，否则触屏松手时点击会落在画布上。 */
+ position:absolute;z-index:5;transform:translate(-50%,-50%)!important;display:flex;align-items:center;justify-content:center;
+ padding:0;margin:0;min-height:44px;white-space:nowrap;border:0;background:transparent;box-shadow:none;
+ color:#39473d;letter-spacing:.045em;font:16px/1.65 STKaiti,KaiTi,"Kaiti SC","Songti SC",serif;
+}
+span#teaser-signature{pointer-events:none;cursor:default}
+button#teaser-signature{cursor:pointer;touch-action:manipulation;transition:none!important}
+button#teaser-signature:focus-visible{outline:2px solid #955531;outline-offset:3px;border-radius:3px}
+button#teaser-signature .signature-ink{border-bottom:1px solid #91764572}
+button#teaser-signature .signature-ink::after{content:'↗';margin-left:.28em;color:#8e4e29;font-family:serif}
+#teaser-signature .deer-seal{
+ display:grid;place-items:center;background:#a04a37;color:#fff6df;border-radius:4px 3px 4px 2px;
+ box-shadow:0 0 0 1px #a04a37,inset 0 0 0 1px #eed8ab;transform:rotate(-5deg);
+ width:1.35em;height:1.35em;margin-left:.72em;font-size:.95em;line-height:1;letter-spacing:0
+}
+html[data-book-platform=xhs] body[data-mobile=true][data-view-rotation="0"] header{right:max(var(--book-menu-gap,108px),var(--ui-safe-right,0px))}
+html[data-book-platform=xhs] body[data-view-rotation="90"] .chapter{left:calc(var(--book-menu-bottom,46px) + 10px)}
+#follow-hint{
+ --stem:18px;--edge:max(10px,env(safe-area-inset-right,0px));box-sizing:border-box;position:fixed;
+ right:var(--edge);top:calc(var(--book-menu-bottom,46px) + var(--stem) + 8px);z-index:22;pointer-events:none;
+ display:flex;align-items:center;flex-direction:column;white-space:nowrap;letter-spacing:.02em;
+ width:134px;padding:5px 7px;color:#414b40;font:14px/1.45 STKaiti,KaiTi,"Kaiti SC","Songti SC",serif;
+ border:1px solid #bca477;border-radius:6px;background:linear-gradient(160deg,#fffdf4,#fbf1df);
+ box-shadow:inset 0 0 0 2px #fffcf2,0 3px 8px #59462019
+}
+#follow-hint.fading{opacity:0;transition:opacity .2s ease-out}
+#follow-hint b{color:#9a402d}
+#follow-hint .more-mark{margin:0 -.28em}
+#follow-hint .more-mark i{display:inline-block;vertical-align:middle;width:12px;height:2px;position:relative;top:-1px;font-size:0;letter-spacing:0}
+#follow-hint .more-mark i::before{content:"";position:absolute;top:0;left:5px;width:2px;height:2px;border-radius:50%;background:currentColor;box-shadow:-4px 0 currentColor,4px 0 currentColor}
+#follow-hint.located::before,#follow-hint.located::after{
+ content:"";position:absolute;right:calc(var(--more-right) - var(--edge) - 1px);bottom:calc(100% + 2px);
+}
+#follow-hint.located::before{height:var(--stem);width:2px;margin-right:-1px;background:#a04a37;border-radius:2px}
+#follow-hint.located::after{width:8px;height:8px;border-left:2px solid #a04a37;border-top:2px solid #a04a37;transform:rotate(45deg);bottom:calc(100% + var(--stem) - 8px);margin-right:-5px}
+@media(max-width:810px),(max-height:360px){#follow-hint{--stem:15px;width:116px;font-size:13px;padding:4px 5px}}
+@media(max-width:700px){
+ #follow-hint{--edge:max(6px,env(safe-area-inset-right,0px));width:100px;font-size:12px;letter-spacing:0;padding:4px}
+}
+@media(max-width:610px){
+ html[data-book-platform=xhs] body[data-mobile=true] .header-actions{gap:0}
+ html[data-book-platform=xhs] body[data-mobile=true] .header-actions #about{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){#follow-hint.fading{transition:none}}
 </style></head>
 <body data-phase="cover" data-book-loading="true">
 <section id="mobile-loading" class="mobile-loading" role="status" aria-live="polite" hidden>
@@ -501,6 +805,32 @@ body[data-book-loading=true] .kaifeng-controls{display:none}
  <button id="zoom-reset" type="button" hidden aria-label="恢复全景" title="恢复全景">全景</button>
  <button id="retry-prints" type="button" hidden aria-live="polite">补载缺失插画</button>
  <section class="book-area"><div class="chapter"><span>卷一</span><h1>清河</h1></div><div class="book-note"><button id="overview" hidden>看整本书 ↗</button></div><div id="stage" tabindex="0" aria-label="横屏清河立体书。拖动童年少东家走近故人，点击人物也能拜访。捏住右下书角翻页，左右方向键行走。双指放大或平移观察，点全景复位。"><p id="loading">周年之书正在展开</p><button id="previous-corner" hidden aria-hidden="true" tabindex="-1" aria-label="拖动左书角翻回封面" title="翻回封面">↷</button><button id="page-corner" hidden aria-hidden="true" tabindex="-1" aria-label="按住书角左右拖动翻页" title="拖动书角翻页"><span class="corner-glyph">↶</span><span id="corner-label" class="sr-only">捏住书角翻页</span></button></div></section>
+ <section id="hx-controls" hidden aria-label="河西十折拼月">
+  <canvas id="hx-view" hidden aria-label="河西经折画卷，拖动朱红纸签展开，点月片回看故事"></canvas>
+  <span id="hx-letter-glint" aria-hidden="true" hidden>
+   <svg viewBox="0 0 100 188" preserveAspectRatio="none">
+    <path class="hx-gilt" d="M2 2H98V186H2Z"/>
+    <path class="hx-trace" pathLength="100" d="M23 163V25H77L94 9"/>
+    <path class="hx-trace" pathLength="100" d="M23 163H77V25L94 9"/>
+   </svg>
+   <i></i>
+  </span>
+  <div id="hx-views">
+   <button id="hx-wide" class="hx-slip" hidden type="button"><span><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M2 7V2H7 M11 2H16V7 M16 11V16H11 M7 16H2V11"/></svg>全景</span></button>
+   <button id="hx-index" hidden type="button"><canvas id="hx-moon-tab" width="576" height="256" aria-hidden="true"></canvas><span>回到月亮</span></button>
+   <div id="hx-story-footer" hidden>
+    <canvas id="hx-story-title" role="img" hidden></canvas>
+    <button id="hx-item-reset" class="hx-slip" type="button" hidden><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 4v5h5M3 9a7 7 0 1 1 2 6"/></svg>重置</span></button>
+   </div>
+  </div>
+  <span id="hx-copy" class="sr-only" aria-live="polite"></span>
+  <div id="hx-dock">
+   <button id="hx-auto" class="hx-slip" type="button" aria-pressed="false"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path id="hx-arrow"/></svg><span id="hx-autotext">自动展卷</span></span></button>
+   <button id="hx-prev" class="hx-slip" type="button" hidden><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M9 4 3 9l6 5M4 9h8q5 0 5 5v2"/></svg>收一折</span></button>
+   <button id="hx-flat" class="hx-slip" type="button" hidden aria-pressed="false"><span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 4H18V16H2ZM2 13 7 8 11 12 14 9 18 13M13 7h.5"/></svg><span id="hx-flat-text">俯看拼画</span></span></button>
+  </div>
+  <nav id="hx-shortcuts" class="sr-only" aria-label="逐折回看与角色试听"></nav>
+ </section>
  <section id="dialogue" class="dialogue" hidden aria-live="polite" aria-atomic="true"><span id="speaker"></span><p id="line"></p><small id="dialogue-count"></small></section>
  <section id="prologue" aria-label="少东家奇遇记，奇遇开书"><canvas id="encounter-fx" aria-hidden="true"></canvas><button id="cover-trigger" aria-label="轻触封面，翻开书本"><span id="cover-trigger-label">书页正在苏醒…</span></button><div id="encounter-mark" hidden aria-label="奇遇"></div><div id="chapter-invitation" hidden><span>第一章</span><h2>清河</h2><button id="enter-chapter">循燕入清河</button></div></section>
  <section id="cover-guide" class="cover-guide" aria-label="阅读提示" hidden>
@@ -511,9 +841,19 @@ body[data-book-loading=true] .kaifeng-controls{display:none}
   <button id="cover-guide-landscape" hidden><span id="cover-guide-rotate"></span>横屏阅读，江湖更舒展</button>
  </section>
  <div id="orientation-hint" class="orientation-hint" hidden><button id="orientation-hint-action">切换横屏，操作更方便哦~</button><button id="orientation-hint-close" aria-label="关闭横屏提示">×</button></div>
+ <section id="hx-reader" role="dialog" aria-modal="true" aria-labelledby="hx-letter-title" hidden>
+  <article class="hx-sheet">
+   <canvas id="hx-letter-stock" aria-hidden="true"></canvas>
+   <span class="hx-leaf" aria-hidden="true"></span><span class="hx-leaf hx-right" aria-hidden="true"></span>
+   <button id="hx-letter-close" type="button" aria-label="收起家书"><span>收起</span></button>
+   <h2 id="hx-letter-title"></h2>
+   <div id="hx-letter-content" tabindex="0" role="region" aria-label="家书正文"></div>
+   <span id="hx-letter-more" hidden>向下滑动续读</span>
+  </article>
+ </section>
  <section id="about-dialog" class="about-overlay" role="dialog" aria-modal="true" aria-labelledby="about-title" aria-describedby="about-copy" hidden>
   <div class="about-card"><button id="about-close" aria-label="关闭制作说明"></button><h2 id="about-title">少东家奇遇记</h2><p class="about-credit">薄荷小鹿 制作</p>
-   <div id="about-copy"><p>本作品包含<strong>由 AI 辅助生成的视觉元素与表现</strong>。</p><p>游戏角色形象、台词配音及背景音乐均来自《燕云十六声》，<strong>相关版权归《燕云十六声》及相应权利人所有</strong>。</p><p class="about-note">这是献给《燕云十六声》的周年庆贺礼，仅供游戏同好交流与分享。<span class="about-wish">祝《燕云十六声》二周年快乐呀！</span></p></div>
+   <div id="about-copy"><p>本作品包含<strong>由 AI 辅助生成的视觉元素与表现</strong>。</p><p>卷三河西的插画、台词和合成试音供制作预览。游戏原作、原声与音乐来自《燕云十六声》，<strong>相关版权归《燕云十六声》及相应权利人所有</strong>。</p><p class="about-note">这是献给《燕云十六声》的周年庆贺礼，仅供游戏同好交流与分享。<span class="about-wish">祝《燕云十六声》二周年快乐呀！</span></p></div>
   </div>
  </section>
  <nav class="page-controls" aria-label="书本翻页"><button id="previous" class="icon-button" aria-label="翻回清河" title="翻回清河">‹</button><button id="next" class="icon-button" aria-label="翻至留笺" title="翻至留笺">›</button></nav>
